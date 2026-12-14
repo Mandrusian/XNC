@@ -1,23 +1,23 @@
-# XNC — XNC is not Chrome
+# XNC: XNC is not Chrome
 
 <img src="https://raw.githubusercontent.com/Mandrusian/XNC/main/shared/xnc_icon.png" alt="XNC Logo" width="96" align="left" />
 
-**XNC** is a super-lightweight (<5 MB native binary, well under 20–30 MB), Chromium-free desktop web browser built with native OS UI toolkits and system web engines:
+XNC is a super lightweight, Chromium-free desktop web browser (<5 MB native binary, well under 20 to 30 MB). It uses each OS's native UI toolkit and system web engine:
 
-- **macOS:** Swift + AppKit + `WKWebView` (clickable `NSToolbar` unified compact titlebar tabs + `.underWindowBackground` vibrancy blur)
-- **Linux:** C++20 + GTK3 `GtkHeaderBar` + `WebKit2GTK 4.1`
-- **Windows:** C++20 + Win32 + `WebView2` + Windows 11 Mica backdrop (`DwmSetWindowAttribute`)
+- macOS: Swift + AppKit + `WKWebView` (clickable `NSToolbar` unified compact titlebar tabs + `.underWindowBackground` vibrancy blur)
+- Linux: C++20 + GTK3 `GtkHeaderBar` + `WebKit2GTK 4.1`
+- Windows: C++20 + Win32 + `WebView2` + Windows 11 Mica backdrop (`DwmSetWindowAttribute`)
 
-## Quick Install
+## Quick install
 
-### Windows (`XNC-Setup.exe` — No Admin / No UAC / No Build Tools)
+### Windows (`XNC-Setup.exe`, no admin, no UAC, no build tools)
 
-- **Installer:** Download and run [`XNC-Setup.exe`](https://github.com/Mandrusian/XNC/releases/latest/download/XNC-Setup.exe) from GitHub Releases (installs per-user to `%LOCALAPPDATA%\Programs\XNC`, zero admin rights or UAC prompt required).
-- **PowerShell one-liner (no admin, no build tools):**
+- Installer: download and run [`XNC-Setup.exe`](https://github.com/Mandrusian/XNC/releases/latest/download/XNC-Setup.exe) from GitHub Releases. It installs per-user to `%LOCALAPPDATA%\Programs\XNC`, so you don't need admin rights and won't get a UAC prompt.
+- PowerShell one-liner (no admin, no build tools):
   ```powershell
   irm https://raw.githubusercontent.com/Mandrusian/XNC/main/scripts/install-windows.ps1 | iex
   ```
-- **Portable zip:** [`XNC-windows-x64.zip`](https://github.com/Mandrusian/XNC/releases/latest/download/XNC-windows-x64.zip)
+- Portable zip: [`XNC-windows-x64.zip`](https://github.com/Mandrusian/XNC/releases/latest/download/XNC-windows-x64.zip)
 
 ### macOS (`Applications/XNC.app`)
 
@@ -49,14 +49,14 @@ Or from a local clone:
 
 ## Features
 
-- **Custom SearXNG Support (`Cmd+,` on macOS / `☰` menu everywhere):** Point XNC at any self-hosted or public SearXNG instance (e.g., `https://searx.example.com`, `http://localhost:8080`, or custom `{query}` template), or fall back to DuckDuckGo anytime.
-- **Transparent Mica Websites Toggle (`Cmd+Shift+M` / `Ctrl+Shift+M`):** Zen-browser-style glass toggle that strips solid web backgrounds (`drawsBackground = false` + cosmetic CSS) so native OS vibrancy/Mica shines right through websites.
-- **uBlock-Style Shield:** Network-level third-party ad/tracker domain blocking (`64` high-impact domains), cosmetic CSS element hiding (`shared/cosmetic_rules.css`), and per-site Pause/Resume allowlisting.
-- **Interactive Element Zapper (`Zap` / `Cmd+Shift+Z` / `Ctrl+Shift+Z`):** Hover over page elements, **Click** to remove immediately (`U` to undo, `Esc` to exit), or **Shift+Click** to permanently hide the selector for that host.
-- **Developer Tools (`Dev` button & `Develop` menu):** Web Inspector / DevTools (`Cmd+Opt+I`, `Ctrl+Shift+I`, `F12`), JavaScript Console (`Cmd+Opt+J`), View Page Source (`Cmd+Opt+U`), per-tab JavaScript toggle, User-Agent presets (macOS), and Clear Cookies/Cache.
-- **Multi-Tab + Private Tabs:** Isolated ephemeral/in-private tabs excluded from local history.
+- Custom SearXNG (`Cmd+,` on macOS, `☰` menu everywhere): point XNC at any self-hosted or public SearXNG instance (e.g., `https://searx.example.com`, `http://localhost:8080`, or a custom `{query}` template), or fall back to DuckDuckGo whenever you want.
+- Transparent Mica websites (`Cmd+Shift+M` / `Ctrl+Shift+M`): a Zen-browser-style glass toggle that strips solid web backgrounds (`drawsBackground = false` + cosmetic CSS) so the native OS vibrancy/Mica shows through websites.
+- uBlock-style shield: network-level blocking of third-party ad/tracker domains (`64` high-impact domains), cosmetic CSS element hiding (`shared/cosmetic_rules.css`), and per-site Pause/Resume allowlisting.
+- Element zapper (`Zap` / `Cmd+Shift+Z` / `Ctrl+Shift+Z`): hover over page elements and click one to remove it immediately (`U` to undo, `Esc` to exit), or Shift+Click to permanently hide that selector for the host.
+- Developer tools (`Dev` button and `Develop` menu): Web Inspector / DevTools (`Cmd+Opt+I`, `Ctrl+Shift+I`, `F12`), JavaScript Console (`Cmd+Opt+J`), View Page Source (`Cmd+Opt+U`), a per-tab JavaScript toggle, User-Agent presets (macOS), and Clear Cookies/Cache.
+- Multiple tabs and private tabs: private tabs are isolated and ephemeral, and they're left out of local history.
 
-## Keyboard Shortcuts
+## Keyboard shortcuts
 
 | Action | macOS | Linux / Windows |
 | --- | --- | --- |
@@ -72,9 +72,9 @@ Or from a local clone:
 | Transparent Mica Websites | `Cmd+Shift+M` | `Ctrl+Shift+M` |
 | Web Inspector / Console / Source | `Cmd+Opt+I` / `J` / `U` | `Ctrl+Shift+I` or `F12` |
 
-## Build & Run Manually
+## Build and run manually
 
-### Shared C++20 Core Tests (all platforms)
+### Shared C++20 core tests (all platforms)
 
 ```bash
 cmake -S core -B core/build -DCMAKE_BUILD_TYPE=Release
